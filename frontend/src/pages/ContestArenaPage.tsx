@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   Radio,
 } from 'lucide-react';
-import { api, getApiErrorMessage } from '@/lib/api';
+import { api, getApiErrorMessage, SOCKET_BASE_URL } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { Card, Badge, DifficultyBadge, RankBadge } from '@/components/ui/Card';
@@ -128,7 +128,7 @@ export function ContestArenaPage() {
 
   useEffect(() => {
     if (!id) return;
-    const socket = io('/', { transports: ['websocket', 'polling'] });
+    const socket = io(SOCKET_BASE_URL, { transports: ['websocket', 'polling'] });
     socket.emit('contest:join', id);
     socket.on('contest:standings', (payload: { contestId: string; standings: StandingRow[] }) => {
       if (payload.contestId === id) {

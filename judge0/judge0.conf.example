@@ -1,0 +1,20 @@
+# Copy this file to judge0.conf and fill in strong random secrets before starting Docker Compose.
+
+# PostgreSQL (must match db service)
+POSTGRES_HOST=db
+POSTGRES_DB=judge0
+POSTGRES_USER=judge0
+POSTGRES_PASSWORD=CHANGE_ME_STRONG_POSTGRES_PASSWORD
+
+# Redis (must match redis service)
+REDIS_HOST=redis
+REDIS_PASSWORD=CHANGE_ME_STRONG_REDIS_PASSWORD
+
+# Protect your Judge0 API endpoint with an auth token (set the same value as JUDGE0_API_KEY on Render)
+AUTHN_HEADER=X-Auth-Token
+AUTHN_TOKEN=CHANGE_ME_STRONG_JUDGE0_AUTH_TOKEN
+
+# Worker tuning for small/free-tier VMs
+MAX_QUEUE_SIZE=100
+ENABLE_WAIT_RESULT=true
+ENABLE_COMPILER_OPTIONS=true

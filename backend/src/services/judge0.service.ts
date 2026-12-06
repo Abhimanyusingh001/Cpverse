@@ -99,9 +99,10 @@ export async function executeWithJudge0(input: Judge0RunInput): Promise<Judge0Ru
       throw new AppError('Judge0 did not return a submission token', 502, 'JUDGE0_ERROR');
     }
 
-    const maxPolls = 18;
+    const maxPolls = 20;
     for (let attempt = 0; attempt < maxPolls; attempt++) {
-      await new Promise((r) => setTimeout(r, 850));
+      const delayMs = attempt === 0 ? 350 : 750;
+      await new Promise((r) => setTimeout(r, delayMs));
 
       const pollRes = await axios.get<{
         status?: { id?: number; description?: string };

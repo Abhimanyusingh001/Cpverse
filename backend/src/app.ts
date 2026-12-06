@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import { env } from './config/env';
+import { corsOriginCheck, env } from './config/env';
 import { generalLimiter } from './middleware/rateLimit';
 import { errorMiddleware } from './utils/errors';
 import authRoutes from './routes/auth.routes';
@@ -24,10 +24,15 @@ import adminRoutes from './routes/admin.routes';
 export function createApp() {
   const app = express();
 
-  app.use(helmet());
+  app.set('trust proxy', 1);
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    })
+  );
   app.use(
     cors({
-      origin: env.FRONTEND_URL.split(',').map((s) => s.trim()),
+      origin: corsOriginCheck,
       credentials: true,
     })
   );

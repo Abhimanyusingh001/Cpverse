@@ -23,6 +23,7 @@ coverage/
 *service-account*.json
 .secrets/
 secrets/
+judge0/judge0.conf
 
 # Local PostgreSQL data & database files
 .pgdata/

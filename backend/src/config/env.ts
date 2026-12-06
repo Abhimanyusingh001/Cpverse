@@ -23,3 +23,26 @@ if (!parsed.success) {
 }
 
 export const env = parsed.data;
+
+export function getAllowedOrigins(): string[] {
+  return env.FRONTEND_URL.split(',')
+    .map((s) => s.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+}
+
+export function corsOriginCheck(
+  origin: string | undefined,
+  callback: (err: Error | null, allow?: boolean) => void
+): void {
+  if (!origin) {
+    callback(null, true);
+    return;
+  }
+  const normalized = origin.trim().replace(/\/+$/, '');
+  const allowed = getAllowedOrigins();
+  if (allowed.includes('*') || allowed.includes(normalized)) {
+    callback(null, true);
+    return;
+  }
+  callback(null, false);
+}

@@ -1,7 +1,7 @@
 import http from 'http';
 import { Server as SocketIOServer } from 'socket.io';
 import { createApp } from './app';
-import { env } from './config/env';
+import { corsOriginCheck, env } from './config/env';
 import { setSocketIO } from './socket';
 
 const app = createApp();
@@ -9,7 +9,7 @@ const server = http.createServer(app);
 
 export const io = new SocketIOServer(server, {
   cors: {
-    origin: env.FRONTEND_URL.split(',').map((s) => s.trim()),
+    origin: corsOriginCheck,
     credentials: true,
   },
 });
